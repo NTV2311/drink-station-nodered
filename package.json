@@ -2,9 +2,10 @@
   "name": "drink-station-nodered",
   "version": "1.0.0",
   "dependencies": {
-    "node-red": "^4.0.0"
+    "node-red": "^4.0.0",
+    "node-red-dashboard": "^3.6.5"
   },
   "scripts": {
-    "start": "node-red -u ./ flows.json"
+    "start": "node-red -u ./ -p ${PORT:-1880} flows.json"
   }
 }
