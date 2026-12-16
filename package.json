@@ -1,0 +1,10 @@
+{
+  "name": "drink-station-nodered",
+  "version": "1.0.0",
+  "dependencies": {
+    "node-red": "^4.0.0"
+  },
+  "scripts": {
+    "start": "node-red -u ./ flows.json"
+  }
+}
