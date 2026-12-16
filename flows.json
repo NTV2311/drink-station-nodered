@@ -1,0 +1,483 @@
+[
+    {
+        "id": "drinkwebdemo01",
+        "type": "tab",
+        "label": "DRINK STATION V3 - AUTO MB BANK",
+        "disabled": false,
+        "info": "Giao dien customer/admin + VietQR MB Bank + Xac nhan chuyen khoan tu dong 100% + Dong bo LCD trang thai thanh toan."
+    },
+    {
+        "id": "drinkhttpin00",
+        "type": "http in",
+        "z": "drinkwebdemo01",
+        "name": "GET /customer",
+        "url": "/customer",
+        "method": "get",
+        "upload": false,
+        "swaggerDoc": "",
+        "x": 165,
+        "y": 80,
+        "wires": [
+            [
+                "drinkrouter01"
+            ]
+        ]
+    },
+    {
+        "id": "drinkhttpin01",
+        "type": "http in",
+        "z": "drinkwebdemo01",
+        "name": "GET /admin",
+        "url": "/admin",
+        "method": "get",
+        "upload": false,
+        "swaggerDoc": "",
+        "x": 165,
+        "y": 140,
+        "wires": [
+            [
+                "drinkrouter01"
+            ]
+        ]
+    },
+    {
+        "id": "drinkhttpin02",
+        "type": "http in",
+        "z": "drinkwebdemo01",
+        "name": "GET /api/state",
+        "url": "/api/state",
+        "method": "get",
+        "upload": false,
+        "swaggerDoc": "",
+        "x": 165,
+        "y": 200,
+        "wires": [
+            [
+                "drinkrouter01"
+            ]
+        ]
+    },
+    {
+        "id": "drinkhttpin03",
+        "type": "http in",
+        "z": "drinkwebdemo01",
+        "name": "POST /api/order",
+        "url": "/api/order",
+        "method": "post",
+        "upload": false,
+        "swaggerDoc": "",
+        "x": 165,
+        "y": 260,
+        "wires": [
+            [
+                "drinkrouter01"
+            ]
+        ]
+    },
+    {
+        "id": "drinkhttpin04",
+        "type": "http in",
+        "z": "drinkwebdemo01",
+        "name": "POST /api/admin/stock",
+        "url": "/api/admin/stock",
+        "method": "post",
+        "upload": false,
+        "swaggerDoc": "",
+        "x": 165,
+        "y": 320,
+        "wires": [
+            [
+                "drinkrouter01"
+            ]
+        ]
+    },
+    {
+        "id": "drinkhttpin05",
+        "type": "http in",
+        "z": "drinkwebdemo01",
+        "name": "POST /api/admin/stop",
+        "url": "/api/admin/stop",
+        "method": "post",
+        "upload": false,
+        "swaggerDoc": "",
+        "x": 165,
+        "y": 380,
+        "wires": [
+            [
+                "drinkrouter01"
+            ]
+        ]
+    },
+    {
+        "id": "drinkhttpin06",
+        "type": "http in",
+        "z": "drinkwebdemo01",
+        "name": "POST /api/admin/reset",
+        "url": "/api/admin/reset",
+        "method": "post",
+        "upload": false,
+        "swaggerDoc": "",
+        "x": 165,
+        "y": 440,
+        "wires": [
+            [
+                "drinkrouter01"
+            ]
+        ]
+    },
+    {
+        "id": "drinkpayhttp1",
+        "type": "http in",
+        "z": "drinkwebdemo01",
+        "name": "HUY THANH TOAN",
+        "url": "/api/payment/cancel",
+        "method": "post",
+        "upload": false,
+        "swaggerDoc": "",
+        "x": 180,
+        "y": 620,
+        "wires": [
+            [
+                "drinkrouter01"
+            ]
+        ]
+    },
+    {
+        "id": "drinkctlv30",
+        "type": "http in",
+        "z": "drinkwebdemo01",
+        "name": "/api/admin/mode",
+        "url": "/api/admin/mode",
+        "method": "post",
+        "upload": false,
+        "swaggerDoc": "",
+        "x": 180,
+        "y": 665,
+        "wires": [
+            [
+                "drinkrouter01"
+            ]
+        ]
+    },
+    {
+        "id": "drinkctlv31",
+        "type": "http in",
+        "z": "drinkwebdemo01",
+        "name": "/api/admin/pause",
+        "url": "/api/admin/pause",
+        "method": "post",
+        "upload": false,
+        "swaggerDoc": "",
+        "x": 180,
+        "y": 710,
+        "wires": [
+            [
+                "drinkrouter01"
+            ]
+        ]
+    },
+    {
+        "id": "drinkctlv32",
+        "type": "http in",
+        "z": "drinkwebdemo01",
+        "name": "/api/admin/resume",
+        "url": "/api/admin/resume",
+        "method": "post",
+        "upload": false,
+        "swaggerDoc": "",
+        "x": 180,
+        "y": 755,
+        "wires": [
+            [
+                "drinkrouter01"
+            ]
+        ]
+    },
+    {
+        "id": "drinkctlv33",
+        "type": "http in",
+        "z": "drinkwebdemo01",
+        "name": "/api/admin/valve",
+        "url": "/api/admin/valve",
+        "method": "post",
+        "upload": false,
+        "swaggerDoc": "",
+        "x": 180,
+        "y": 800,
+        "wires": [
+            [
+                "drinkrouter01"
+            ]
+        ]
+    },
+    {
+        "id": "drinkwebhook01",
+        "type": "http in",
+        "z": "drinkwebdemo01",
+        "name": "WEBHOOK SEPAY MB BANK",
+        "url": "/api/webhook/sepay",
+        "method": "post",
+        "upload": false,
+        "swaggerDoc": "",
+        "x": 180,
+        "y": 850,
+        "wires": [
+            [
+                "drinkrouter01"
+            ]
+        ]
+    },
+    {
+        "id": "drinktick01",
+        "type": "inject",
+        "z": "drinkwebdemo01",
+        "name": "KIEM TRA QUA HAN 2s",
+        "props": [
+            {
+                "p": "topic",
+                "vt": "str",
+                "v": "system/tick"
+            }
+        ],
+        "repeat": "2",
+        "crontab": "",
+        "once": true,
+        "onceDelay": "2",
+        "topic": "system/tick",
+        "x": 180,
+        "y": 900,
+        "wires": [
+            [
+                "drinkrouter01"
+            ]
+        ]
+    },
+    {
+        "id": "drinkrouter01",
+        "type": "function",
+        "z": "drinkwebdemo01",
+        "name": "API ROUTER - AUTO MB BANK V3",
+        "func": "// 1. CAU HINH TAI KHOAN MB BANK NHAN TIEN\nconst BANK_INFO = {\n  bankId: 'MB',\n  accountNo: '0815522360',\n  accountName: 'NGUYEN TRI VINH'\n};\n\n// 2. CONG THUC DO UONG (Tong thoi gian moi mon = 25.000 ms = 25 giay)\nconst RECIPES = {\n  R01: { name: 'Nước dâu', water: 170, strawberry: 30, orange: 0, waterMs: 21250, strawberryMs: 3750, orangeMs: 0, price: 3000 },\n  R02: { name: 'Nước cam', water: 170, strawberry: 0, orange: 30, waterMs: 21250, strawberryMs: 0, orangeMs: 3750, price: 3000 },\n  R03: { name: 'Dâu cam Mix', water: 160, strawberry: 20, orange: 20, waterMs: 20000, strawberryMs: 2500, orangeMs: 2500, price: 3000 },\n  R04: { name: 'Dâu đậm', water: 150, strawberry: 50, orange: 0, waterMs: 18750, strawberryMs: 6250, orangeMs: 0, price: 3000 },\n  R05: { name: 'Cam đậm', water: 150, strawberry: 0, orange: 50, waterMs: 18750, strawberryMs: 0, orangeMs: 6250, price: 3000 }\n};\n\nconst WAIT_MS = 300000;\nconst ESP32_TIMEOUT_MS = 10000;\nconst PUMP_TEST_MS = 5000;\n\nfunction initial() {\n  return {\n    orders: [],\n    currentId: null,\n    pendingId: null,\n    lastCompleted: null,\n    stock: { water: 1000, strawberry: 1000, orange: 1000 },\n    nextId: 1,\n    revenue: 0,\n    mode: 'auto',\n    paused: false,\n    pausedAt: null,\n    manualValve: null,\n    alerts: [],\n    esp32Connected: false,\n    mqttConnected: true,\n    lastEsp32At: null\n  };\n}\n\nlet db = flow.get('drinkStationDemoV2');\nif (!db) {\n  db = initial();\n  flow.set('drinkStationDemoV2', db);\n}\nif (!db.mode) db.mode = 'auto';\nif (db.paused === undefined) db.paused = false;\nif (!db.alerts) db.alerts = [];\nif (db.manualValve === undefined) db.manualValve = null;\nif (db.mqttConnected === undefined) db.mqttConnected = true;\n\nfunction save() {\n  flow.set('drinkStationDemoV2', db);\n}\n\nfunction isEsp32Online() {\n  const online = Boolean(db.mqttConnected && db.lastEsp32At && (Date.now() - db.lastEsp32At <= ESP32_TIMEOUT_MS));\n  db.esp32Connected = online;\n  return online;\n}\n\nfunction ing(r) {\n  return {\n    water: r.water,\n    strawberry: r.strawberry,\n    orange: r.orange,\n    waterMs: r.waterMs,\n    strawberryMs: r.strawberryMs,\n    orangeMs: r.orangeMs\n  };\n}\n\nfunction orderById(id) {\n  return db.orders.find(o => o.id === Number(id));\n}\n\nfunction startBrewingOrder(o, paymentLabel) {\n  o.paymentStatus = paymentLabel;\n  o.paidAt = new Date().toISOString();\n  o.status = 'Đang pha';\n  o.startedAt = Date.now();\n  o.progress = 0;\n\n  db.pendingId = null;\n  db.currentId = o.id;\n  db.paused = false;\n  db.pausedAt = null;\n  save();\n\n  const mqttOrder = {\n    status: 'start',\n    paymentStatus: 'paid',\n    orderId: o.id,\n    drink: o.name,\n    water: o.ingredients.water,\n    strawberry: o.ingredients.strawberry,\n    orange: o.ingredients.orange,\n    waterMs: o.ingredients.waterMs,\n    strawberryMs: o.ingredients.strawberryMs,\n    orangeMs: o.ingredients.orangeMs\n  };\n\n  node.send([null, null, null, { payload: mqttOrder }]);\n}\n\nfunction completeOrder(p) {\n  if (!p || p.status === 'Hoàn thành') return;\n  p.progress = 100;\n  p.status = 'Hoàn thành';\n  p.completedAt = new Date().toISOString();\n  for (const k of ['water', 'strawberry', 'orange']) {\n    db.stock[k] = Math.max(0, db.stock[k] - p.ingredients[k]);\n  }\n  db.revenue += p.price;\n  db.lastCompleted = { id: p.id, name: p.name };\n  if (db.currentId === p.id) {\n    db.currentId = null;\n  }\n  db.paused = false;\n  db.pausedAt = null;\n}\n\nfunction advance() {\n  const now = Date.now();\n  isEsp32Online();\n  if (db.manualValve && now >= db.manualValve.endsAt) {\n    db.manualValve = null;\n  }\n  if (db.pendingId !== null) {\n    const p = orderById(db.pendingId);\n    if (!p) {\n      db.pendingId = null;\n    } else if (now >= p.expiresAt) {\n      p.status = 'Hết hạn thanh toán';\n      p.reason = 'Quá thời gian chờ thanh toán 300 giây';\n      p.cancelledAt = new Date().toISOString();\n      db.pendingId = null;\n      node.send([null, null, null, { payload: { status: 'payment_timeout', orderId: p.id, drink: p.name } }]);\n    }\n  }\n  if (db.currentId !== null) {\n    const p = orderById(db.currentId);\n    if (!p) {\n      db.currentId = null;\n      db.paused = false;\n      db.pausedAt = null;\n    }\n  } else if (db.paused) {\n    db.paused = false;\n    db.pausedAt = null;\n  }\n  save();\n}\n\n// 0. THEO DOI TRANG THAI KET NOI MQTT BROKER TRONG FLOW\nif (msg.status) {\n  const st = String(msg.status.text || '');\n  db.mqttConnected = st.includes('connected') && !st.includes('disconnected');\n  if (!db.mqttConnected) {\n    db.esp32Connected = false;\n  }\n  save();\n  return null;\n}\n\n// 0.5 KIEM TRA QUA HAN THANH TOAN DINH KY\nif (msg.topic === 'system/tick') {\n  advance();\n  return null;\n}\n\n// 1. NHAN HEARTBEAT & TIEN TRINH TU ESP32 (topic: drink/progress)\nif (!msg.req || msg.topic === 'drink/progress') {\n  try {\n    const data = (typeof msg.payload === 'string') ? JSON.parse(msg.payload) : msg.payload;\n    if (data && typeof data === 'object') {\n      db.mqttConnected = true;\n      db.lastEsp32At = Date.now();\n      db.esp32Connected = true;\n\n      const orderId = Number(data.orderId) || 0;\n      if (orderId > 0) {\n        const p = orderById(orderId);\n        if (p && db.currentId === p.id && p.status === 'Đang pha') {\n          const prog = Math.max(0, Math.min(100, Math.round(Number(data.progress) || 0)));\n\n          if (data.status === 'done' || prog >= 100) {\n            completeOrder(p);\n          } else if (data.status === 'stopped') {\n            p.progress = prog;\n            p.status = 'Đã hủy đơn';\n            p.reason = data.message ? String(data.message) : 'Đã hủy đơn do quản trị viên';\n            p.stepMessage = p.reason;\n            db.currentId = null;\n            db.paused = false;\n            db.pausedAt = null;\n          } else if (data.status === 'paused') {\n            p.progress = prog;\n            p.stepMessage = data.message ? String(data.message) : 'Đã tạm dừng pha chế';\n          } else if (!db.paused) {\n            p.progress = prog;\n            if (data.message) {\n              p.stepMessage = String(data.message);\n            }\n          }\n        }\n      }\n      save();\n    }\n  } catch (err) {\n    node.warn('Loi doc du lieu ESP32: ' + err.message);\n  }\n  return null;\n}\n\n// 2. XU LY CAC YEU CAU HTTP TU GIAO DIEN & WEBHOOK SEPAY\nfunction send(code, payload) {\n  msg.statusCode = code;\n  msg.headers = { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store' };\n  msg.payload = payload;\n  return [null, null, msg];\n}\n\nconst path = (msg.req.path || msg.req.url || '').split('?')[0];\nconst method = (msg.req.method || 'GET').toUpperCase();\n\nif (method === 'GET' && path === '/customer') {\n  msg.headers = { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'no-store' };\n  return [msg, null, null];\n}\nif (method === 'GET' && path === '/admin') {\n  msg.headers = { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'no-store' };\n  return [null, msg, null];\n}\n\nadvance();\n\nlet body = {};\ntry {\n  if (typeof msg.payload === 'string' && msg.payload.trim()) {\n    body = JSON.parse(msg.payload);\n  } else if (msg.payload && typeof msg.payload === 'object' && !Buffer.isBuffer(msg.payload)) {\n    body = msg.payload;\n  } else if (msg.req && msg.req.body) {\n    body = msg.req.body;\n  }\n} catch (e) {\n  body = {};\n}\n\nif (method === 'GET' && path === '/api/state') {\n  const online = isEsp32Online();\n  return send(200, {\n    ok: true,\n    data: {\n      orders: db.orders,\n      current: orderById(db.currentId),\n      pending: orderById(db.pendingId),\n      lastCompleted: db.lastCompleted,\n      stock: db.stock,\n      revenue: db.revenue,\n      serverTime: Date.now(),\n      simulation: false,\n      esp32Connected: online,\n      lastEsp32At: db.lastEsp32At,\n      mqttConnected: Boolean(db.mqttConnected),\n      mode: db.mode,\n      paused: db.paused,\n      manualValve: db.manualValve,\n      alerts: db.alerts,\n      bankInfo: BANK_INFO\n    }\n  });\n}\n\nif (method === 'POST' && path === '/api/order') {\n  if (db.pendingId !== null) return send(409, { ok: false, error: 'Đang có đơn chờ thanh toán. Vui lòng hoàn tất hoặc hủy đơn trước.' });\n  if (db.currentId !== null) return send(409, { ok: false, error: 'Máy đang pha chế, vui lòng đợi hoàn thành.' });\n  if (db.mode !== 'auto') return send(409, { ok: false, error: 'Máy đang ở chế độ bảo trì / thủ công, không thể nhận đơn.' });\n  if (!isEsp32Online()) return send(409, { ok: false, error: 'ESP32 đang mất kết nối. Vui lòng kiểm tra nguồn và Wi-Fi của máy pha!' });\n  if (db.manualValve) return send(409, { ok: false, error: 'Đang chạy kiểm tra bơm, vui lòng đợi.' });\n\n  const r = RECIPES[body.recipeId];\n  if (!r) return send(400, { ok: false, error: 'Món không hợp lệ.' });\n\n  const ingredients = ing(r);\n  if (['water', 'strawberry', 'orange'].some(k => db.stock[k] < ingredients[k])) {\n    return send(409, { ok: false, error: 'Không đủ nguyên liệu, liên hệ quản lý.' });\n  }\n\n  const created = Date.now();\n  const orderId = db.nextId++;\n  const o = {\n    id: orderId,\n    recipeId: body.recipeId,\n    name: r.name,\n    price: r.price,\n    ingredients,\n    status: 'Chờ thanh toán',\n    progress: 0,\n    createdAt: new Date(created).toISOString(),\n    expiresAt: created + WAIT_MS,\n    paymentStatus: 'Chưa thanh toán',\n    transferCode: 'DS' + orderId\n  };\n  db.orders.push(o);\n  db.pendingId = o.id;\n  save();\n\n  node.send([null, null, null, {\n    payload: {\n      status: 'payment_pending',\n      orderId: o.id,\n      drink: o.name,\n      transferCode: o.transferCode,\n      price: o.price\n    }\n  }]);\n\n  return send(200, { ok: true, order: o, bankInfo: BANK_INFO });\n}\n\n// WEBHOOK XAC NHAN CHUYEN KHOAN TU DONG TU SEPAY (MB BANK)\nif (method === 'POST' && path === '/api/webhook/sepay') {\n  const transferType = String(body.transferType || '').toLowerCase();\n  const amount = Number(body.transferAmount) || 0;\n  const content = String(body.content || body.description || '');\n\n  if (transferType !== 'in') {\n    return send(200, { success: true, ok: true, ignored: 'Not incoming transfer' });\n  }\n\n  const match = content.match(/DS\\s*(\\d+)/i);\n  if (!match) {\n    return send(200, { success: true, ok: true, ignored: 'No order code found' });\n  }\n\n  const orderId = Number(match[1]);\n  const o = orderById(orderId);\n  if (!o || o.id !== db.pendingId || o.status !== 'Chờ thanh toán') {\n    return send(200, { success: true, ok: true, ignored: 'Order not pending' });\n  }\n\n  if (amount < o.price) {\n    return send(200, { success: true, ok: true, ignored: 'Insufficient amount' });\n  }\n\n  if (Date.now() >= o.expiresAt || db.currentId !== null || db.mode !== 'auto' || !isEsp32Online()) {\n    return send(200, { success: true, ok: true, ignored: 'Machine busy or expired' });\n  }\n\n  const label = 'Đã nhận chuyển khoản MB Bank (' + new Intl.NumberFormat('vi-VN').format(amount) + 'đ)';\n  startBrewingOrder(o, label);\n  return send(200, { success: true, ok: true, orderId: o.id });\n}\n\nif (method === 'POST' && path === '/api/payment/cancel') {\n  const o = orderById(body.orderId);\n  if (!o || o.id !== db.pendingId || o.status !== 'Chờ thanh toán') {\n    return send(409, { ok: false, error: 'Đơn không còn chờ thanh toán.' });\n  }\n  o.status = 'Đã hủy thanh toán';\n  o.paymentStatus = 'Không thanh toán';\n  o.reason = 'Khách hàng bấm Hủy đơn';\n  o.cancelledAt = new Date().toISOString();\n  db.pendingId = null;\n  save();\n\n  node.send([null, null, null, {\n    payload: {\n      status: 'payment_cancelled',\n      orderId: o.id,\n      drink: o.name\n    }\n  }]);\n\n  return send(200, { ok: true, reason: o.reason });\n}\n\nif (method === 'POST' && path === '/api/admin/stock') {\n  if (db.currentId !== null || db.pendingId !== null || db.manualValve) {\n    return send(409, { ok: false, error: 'Chỉ cập nhật kho khi không có đơn đang pha hoặc chờ thanh toán.' });\n  }\n  const stock = {};\n  for (const k of ['water', 'strawberry', 'orange']) {\n    const v = Number(body[k]);\n    if (!Number.isFinite(v) || v < 0 || v > 10000) {\n      return send(400, { ok: false, error: 'Tồn kho phải từ 0 đến 10.000 ml.' });\n    }\n    stock[k] = Math.round(v);\n  }\n  db.stock = stock;\n  save();\n  return send(200, { ok: true });\n}\n\nif (method === 'POST' && path === '/api/admin/stop') {\n  const stoppedId = db.currentId;\n  let stoppedOrder = null;\n  if (db.currentId !== null) {\n    const o = orderById(db.currentId);\n    if (o) {\n      o.status = 'Đã hủy đơn';\n      o.reason = 'Đã hủy đơn do quản trị viên';\n      o.stepMessage = 'Đã hủy đơn do quản trị viên';\n      o.cancelledAt = new Date().toISOString();\n      stoppedOrder = o;\n    }\n    db.currentId = null;\n  }\n  db.paused = false;\n  db.pausedAt = null;\n  db.manualValve = null;\n  const alertMsg = stoppedId ? ('Cảnh báo: Đã hủy đơn #' + stoppedId + ' do quản trị viên!') : 'Đã dừng khẩn cấp thiết bị do quản trị viên.';\n  db.alerts.unshift({ id: Date.now(), type: 'warning', orderId: stoppedId, message: alertMsg, at: new Date().toISOString() });\n  if (db.alerts.length > 20) db.alerts.length = 20;\n  save();\n\n  node.send([null, null, null, { payload: { status: 'stop', orderId: stoppedId || 0 } }]);\n  return send(200, { ok: true, message: alertMsg, stoppedOrder: stoppedOrder });\n}\n\nif (method === 'POST' && path === '/api/admin/mode') {\n  const mode = String(body.mode || '');\n  if (!['auto', 'maintenance'].includes(mode)) return send(400, { ok: false, error: 'Chế độ không hợp lệ.' });\n  if (db.currentId !== null || db.pendingId !== null || db.manualValve) {\n    return send(409, { ok: false, error: 'Không thể chuyển chế độ khi đang pha, chờ thanh toán hoặc thử bơm.' });\n  }\n  db.mode = mode;\n  save();\n  return send(200, { ok: true, mode });\n}\n\nif (method === 'POST' && path === '/api/admin/pause') {\n  if (db.currentId === null) return send(409, { ok: false, error: 'Không có đơn đang pha để tạm dừng.' });\n  if (db.paused) return send(409, { ok: false, error: 'Tiến trình đã tạm dừng.' });\n  if (!isEsp32Online()) return send(409, { ok: false, error: 'ESP32 đang mất kết nối, không thể tạm dừng.' });\n  const o = orderById(db.currentId);\n  if (o) {\n    o.stepMessage = 'Đã tạm dừng pha chế';\n  }\n  db.paused = true;\n  db.pausedAt = Date.now();\n  save();\n  node.send([null, null, null, { payload: { status: 'pause', orderId: db.currentId } }]);\n  return send(200, { ok: true, message: 'Đã tạm dừng bơm và thanh tiến trình.' });\n}\n\nif (method === 'POST' && path === '/api/admin/resume') {\n  if (db.currentId === null || !db.paused) return send(409, { ok: false, error: 'Không có tiến trình tạm dừng.' });\n  if (!isEsp32Online()) return send(409, { ok: false, error: 'ESP32 đang mất kết nối, không thể tiếp tục.' });\n  const o = orderById(db.currentId);\n  if (!o) return send(409, { ok: false, error: 'Không tìm thấy đơn.' });\n  o.startedAt += Date.now() - db.pausedAt;\n  o.stepMessage = 'Đang tiếp tục pha chế...';\n  db.paused = false;\n  db.pausedAt = null;\n  save();\n  node.send([null, null, null, { payload: { status: 'resume', orderId: o.id } }]);\n  return send(200, { ok: true, message: 'Đã tiếp tục bơm và cập nhật tiến trình.' });\n}\n\nif (method === 'POST' && path === '/api/admin/valve') {\n  if (db.mode !== 'maintenance') return send(409, { ok: false, error: 'Phải chuyển sang chế độ bảo trì trước khi thử bơm.' });\n  if (!isEsp32Online()) return send(409, { ok: false, error: 'ESP32 đang mất kết nối, không thể kiểm tra bơm.' });\n  if (db.currentId !== null || db.pendingId !== null || db.manualValve) {\n    return send(409, { ok: false, error: 'Hệ thống đang bận; không thể thử bơm.' });\n  }\n  const valve = String(body.valve || '');\n  if (!['water', 'strawberry', 'orange'].includes(valve)) return send(400, { ok: false, error: 'Bơm không hợp lệ.' });\n\n  db.manualValve = { valve, startedAt: Date.now(), endsAt: Date.now() + PUMP_TEST_MS };\n  save();\n\n  node.send([null, null, null, { payload: { status: 'test_valve', valve: valve, durationMs: PUMP_TEST_MS } }]);\n  return send(200, { ok: true, message: 'Đang kiểm tra bơm trong 5 giây.' });\n}\n\nif (method === 'POST' && path === '/api/admin/reset') {\n  const lastEsp = db.lastEsp32At;\n  const mqttOk = db.mqttConnected;\n  db = initial();\n  db.lastEsp32At = lastEsp;\n  db.mqttConnected = mqttOk;\n  isEsp32Online();\n  save();\n  return send(200, { ok: true });\n}\n\nreturn send(404, { ok: false, error: 'API không tồn tại.' });",
+        "outputs": 4,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 490,
+        "y": 260,
+        "wires": [
+            [
+                "drinkcusttmpl01"
+            ],
+            [
+                "drinkadmintmpl1"
+            ],
+            [
+                "drinkrespjson1"
+            ],
+            [
+                "3d4ff9c4d2b83d0f"
+            ]
+        ]
+    },
+    {
+        "id": "drinkcusttmpl01",
+        "type": "template",
+        "z": "drinkwebdemo01",
+        "name": "HTML - CUSTOMER",
+        "field": "payload",
+        "fieldType": "msg",
+        "format": "handlebars",
+        "syntax": "mustache",
+        "template": "<!DOCTYPE html><html lang=\"vi\"><head><meta charset=\"UTF-8\"><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\"><title>Drink Station | Đặt món</title><style>\n:root{--bg:#f5f7fb;--ink:#19243a;--muted:#6b768c;--main:#2969dc;--line:#e2e7f0;--card:white}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px system-ui,-apple-system,Segoe UI,sans-serif}header{background:#fff;border-bottom:1px solid var(--line);padding:20px max(20px,calc((100vw - 1100px)/2));display:flex;align-items:center;justify-content:space-between;gap:12px}.brand{font-size:22px;font-weight:800}.brand span{color:var(--main)}.wrap{max-width:1100px;padding:25px 18px 55px;margin:auto}.hero{padding:24px 28px;border-radius:20px;background:linear-gradient(115deg,#183c84,#347ff3);color:white;margin-bottom:22px}.hero h1{margin:0 0 6px;font-size:30px}.hero p{margin:0;opacity:.92}.cols{display:grid;grid-template-columns:1.55fr 1fr;gap:20px}.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:21px;box-shadow:0 8px 24px #19243a08}h2{font-size:19px;margin:0 0 16px}.menu{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}.drink{border:2px solid var(--line);border-radius:15px;padding:16px;cursor:pointer;min-height:118px;background:white;text-align:left;color:inherit;transition:.15s}.drink:hover{border-color:#a6c3fb}.drink.active{border-color:var(--main);background:#f0f6ff}.drink .emoji{font-size:25px}.drink strong{display:block;margin-top:4px}.drink small{color:var(--muted)}.space{margin-top:20px}.muted{color:var(--muted)}.between{display:flex;justify-content:space-between;align-items:center;gap:12px}button{font:inherit}.primary{background:var(--main);color:white;border:0;border-radius:12px;padding:14px 18px;font-weight:700;cursor:pointer;width:100%}.primary:disabled{opacity:.55;cursor:not-allowed}.progress{height:13px;background:#e7edf8;border-radius:12px;overflow:hidden}.fill{width:0;background:linear-gradient(90deg,#3779ff,#20c5ba);height:100%;transition:width .35s}.stat{font-size:30px;font-weight:800;margin:6px 0}.notice{margin-top:12px;min-height:20px;font-size:14px;font-weight:600}.good{color:#117f51}.bad{color:#bf3838}.detail{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:16px 0}.detail>div{background:#f5f8ff;border-radius:11px;padding:12px}.detail small{color:var(--muted)}.detail strong{display:block;margin-top:6px}.foot{font-size:12px;color:var(--muted);margin-top:20px}@media(max-width:760px){.cols{grid-template-columns:1fr}.menu{grid-template-columns:1fr 1fr}.hero h1{font-size:24px}}@media(max-width:390px){.menu{grid-template-columns:1fr}}\n.overlay{display:none;position:fixed;inset:0;z-index:100;background:#101b30b3;align-items:center;justify-content:center;padding:16px}.overlay.show{display:flex}.modal{background:white;border-radius:20px;width:min(460px,100%);padding:22px;max-height:95vh;overflow-y:auto;box-shadow:0 20px 80px #0004}.modal h2{margin:0 0 4px}.receipt{background:#f5f8ff;border-radius:12px;padding:12px 14px;margin:10px 0;font-size:14px}.receipt .between{padding:4px 0}.qr{display:block;width:205px;height:205px;object-fit:contain;margin:6px auto;border-radius:12px;border:1px solid #e2e7f0}.timer{text-align:center;color:#ad2b2b;font-size:23px;font-weight:800;margin:4px 0}.secondary{width:100%;padding:13px;border:1px solid #f0c2c2;border-radius:12px;background:#fff8f8;color:#bd3b3b;font-weight:700;cursor:pointer}.secondary:hover:not(:disabled){background:#feecec}.secondary:disabled{opacity:.5;cursor:not-allowed}.smallwarn{font-size:12px;color:#526077;text-align:center;margin:6px 0 12px}.auto-badge{background:#e8f6ef;color:#117f51;padding:10px 12px;border-radius:10px;font-size:13px;font-weight:700;text-align:center;margin-bottom:8px;display:flex;align-items:center;justify-content:center;gap:8px}.pulse-dot{width:9px;height:9px;border-radius:50%;background:#117f51;animation:pulse 1.2s infinite}@keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.35;transform:scale(.8)}}.toast{position:fixed;bottom:25px;left:50%;transform:translateX(-50%);max-width:min(480px,94vw);background:#192e51;color:white;padding:16px 22px;border-radius:12px;box-shadow:0 12px 40px #0003;display:none;z-index:120;font-weight:600}.toast.show{display:block}.toast.warn{background:#b42318}.toast.ok{background:#117f51}</style></head><body><header><div class=\"brand\">🥤 <span>MQTT</span> DRINK STATION</div></header><div class=\"wrap\"><div class=\"hero\"><h1>Chào mừng bạn! 👋</h1><p>Chọn loại nước yêu thích, quét VietQR MB Bank và nhận đồ uống tự động.</p></div><div class=\"cols\"><section class=\"card\"><h2>01 · Chọn đồ uống</h2><div class=\"menu\" id=\"menu\"></div><div class=\"detail space\"><div><small>Dung tích · Thời gian pha</small><strong>200 ml · 25 giây</strong></div><div><small>Giá tham khảo</small><strong id=\"price\">—</strong></div></div><button class=\"primary\" id=\"orderBtn\">TIẾP TỤC THANH TOÁN</button><div class=\"notice\" id=\"notice\" role=\"status\"></div></section><section class=\"card\"><h2>02 · Trạng thái pha chế</h2><div class=\"muted\">Đơn hàng hiện tại</div><div class=\"stat\" id=\"orderId\">Chưa có đơn</div><div class=\"between\"><strong id=\"status\">Đang chờ đặt món</strong><strong id=\"percent\">0%</strong></div><div class=\"progress space\"><div class=\"fill\" id=\"fill\"></div></div><div class=\"detail\"><div><small>Món đang thực hiện</small><strong id=\"currentDrink\">—</strong></div><div><small>Trạng thái thiết bị</small><strong id=\"device\">Đang kiểm tra...</strong></div></div><p class=\"muted\" id=\"progressText\">Hệ thống sẵn sàng nhận đơn.</p><div class=\"foot\">Hệ thống pha chế đồ uống tự động kết nối ESP32 qua giao thức MQTT.</div></section></div></div><div class=\"overlay\" id=\"paymentOverlay\" role=\"dialog\" aria-modal=\"true\" aria-labelledby=\"paymentTitle\"><div class=\"modal\"><h2 id=\"paymentTitle\">💳 Quét mã VietQR MB Bank</h2><p class=\"muted\" style=\"margin:4px 0 8px;font-size:13px\">Quét mã bằng app ngân hàng bất kỳ. Hệ thống tự động xác nhận và pha chế ngay khi nhận tiền.</p><img class=\"qr\" id=\"payQr\" alt=\"Mã VietQR chuyển khoản MB Bank\"><div class=\"receipt\"><div class=\"between\"><span>Món đồ uống</span><strong id=\"payName\">—</strong></div><div class=\"between\"><span>Số tiền</span><strong id=\"payPrice\" style=\"color:#2969dc\">—</strong></div><div class=\"between\"><span>Nội dung CK</span><strong id=\"payMemo\" style=\"color:#b42318\">—</strong></div></div><div class=\"auto-badge\"><span class=\"pulse-dot\"></span><span>Đang tự động chờ tiền vào MB Bank...</span></div><div class=\"timer\" id=\"remaining\">05:00</div><p class=\"smallwarn\">Giữ nguyên nội dung chuyển khoản để hệ thống tự động nhận diện đơn.</p><button class=\"secondary\" id=\"cancelPay\">HỦY ĐƠN</button><div class=\"notice\" id=\"payNotice\" role=\"status\"></div></div></div><div class=\"toast\" role=\"alert\" id=\"toast\"></div><script>\nconst RECIPES=[{id:'R01',name:'Nước dâu',emoji:'🍓',price:3000},{id:'R02',name:'Nước cam',emoji:'🍊',price:3000},{id:'R03',name:'Dâu cam Mix',emoji:'🥤',price:3000},{id:'R04',name:'Dâu đậm',emoji:'🍓',price:3000},{id:'R05',name:'Cam đậm',emoji:'🍊',price:3000}];\nlet picked='R01',busy=false,payment=null,serverDelta=0,lastOwnOrder=null,lastCancelledWarnId=null,bankInfo={bankId:'MB',accountNo:'0815522360',accountName:'NGUYEN TRI VINH'};\nconst $=id=>document.getElementById(id),money=n=>new Intl.NumberFormat('vi-VN').format(n)+' đ';\nfunction drawMenu(){ $('menu').innerHTML=RECIPES.map(r=>`<button class=\"drink ${r.id===picked?'active':''}\" data-id=\"${r.id}\"><span class=\"emoji\">${r.emoji}</span><strong>${r.name}</strong><small>${r.id} · ${money(r.price)}</small></button>`).join('');document.querySelectorAll('.drink').forEach(b=>b.onclick=()=>{picked=b.dataset.id;drawMenu()});$('price').textContent=money(RECIPES.find(x=>x.id===picked).price)}\nfunction say(t,bad=false){$('notice').textContent=t;$('notice').className='notice '+(bad?'bad':'good')}\nfunction toast(t,type=''){ $('toast').textContent=t;$('toast').className='toast show'+(type?' '+type:'');setTimeout(()=>$('toast').classList.remove('show'),5000)}\nasync function request(url,body){const r=await fetch(url,{method:body?'POST':'GET',headers:{'Content-Type':'application/json'},body:body?JSON.stringify(body):undefined,cache:'no-store'});let d=await r.json();if(!r.ok||!d.ok)throw Error(d.error||'Lỗi kết nối');return d}\nfunction showPayment(o,bInfo){if(bInfo)bankInfo=bInfo;payment=o;sessionStorage.setItem('drinkPaymentOrder',String(o.id));const memo=o.transferCode||('DS'+o.id);$('payName').textContent='#'+o.id+' · '+o.name;$('payPrice').textContent=money(o.price);$('payMemo').textContent=memo;$('payNotice').textContent='';\n $('payQr').src=`https://img.vietqr.io/image/${bankInfo.bankId}-${bankInfo.accountNo}-compact2.png?amount=${o.price}&addInfo=${encodeURIComponent(memo)}&accountName=${encodeURIComponent(bankInfo.accountName)}`;\n $('paymentOverlay').classList.add('show');drawTimer()}\nfunction closePayment(){payment=null;sessionStorage.removeItem('drinkPaymentOrder');$('paymentOverlay').classList.remove('show')}\nfunction drawTimer(){if(!payment)return;const left=Math.max(0,Math.ceil((payment.expiresAt-(Date.now()+serverDelta))/1000));$('remaining').textContent=String(Math.floor(left/60)).padStart(2,'0')+':'+String(left%60).padStart(2,'0');$('cancelPay').disabled=busy||left<=0;}\nasync function update(){try{const d=await request('/api/state'),s=d.data;if(s.bankInfo)bankInfo=s.bankInfo;serverDelta=s.serverTime-Date.now();const cur=s.current;\n $('device').textContent=s.esp32Connected?'ESP32 đã kết nối':'ESP32 chưa kết nối';\n $('device').style.color=s.esp32Connected?'#117f51':'#bf3838';\n $('orderBtn').disabled=busy||!!s.pending||!!cur||!s.esp32Connected;\n if(s.pending && sessionStorage.getItem('drinkPaymentOrder')===String(s.pending.id) && (!payment||payment.id!==s.pending.id))showPayment(s.pending,s.bankInfo);\n if(payment && (!s.pending||s.pending.id!==payment.id)){const mine=s.orders.find(o=>o.id===payment.id);closePayment();if(mine&&mine.status==='Hết hạn thanh toán'){say('Không thanh toán: quá thời gian chờ 300 giây.',true);toast('Đơn bị hủy: quá thời gian chờ thanh toán (300 giây).','warn')}else if(mine&&mine.status==='Đã hủy thanh toán'){say('Đã hủy đơn: khách hàng không thanh toán.',true);toast('Đã hủy đơn hàng.','warn')}else if(mine&&mine.paymentStatus&&mine.paymentStatus.startsWith('Đã')){lastOwnOrder=mine.id;const msgOk='✅ '+mine.paymentStatus+'! Tự động pha chế đơn #'+mine.id+'.';say(msgOk,false);toast(msgOk,'ok');}}\n const own=lastOwnOrder?s.orders.find(o=>o.id===lastOwnOrder):null,shown=cur||own;\n const isAdminCancelled=Boolean(!cur && own && (own.status==='Đã hủy đơn' || own.status==='Đã dừng'));\n $('orderId').textContent=shown?'#'+shown.id:'Chưa có đơn';\n $('status').textContent=cur?(s.paused?'Đang tạm dừng':'Đang pha chế'):(s.pending?'Đang chờ thanh toán':(own?own.status:'Sẵn sàng'));\n $('status').style.color=isAdminCancelled?'#bf3838':(s.paused?'#d97706':'');\n const pc=shown?(shown.progress||0):0;$('percent').textContent=pc+'%';$('fill').style.width=pc+'%';\n $('fill').style.background=isAdminCancelled?'#d92d20':(s.paused?'#f59e0b':'linear-gradient(90deg,#3779ff,#20c5ba)');\n $('currentDrink').textContent=shown?shown.name:'—';\n $('progressText').style.color=isAdminCancelled?'#bf3838':'';\n $('progressText').style.fontWeight=isAdminCancelled?'700':'400';\n $('progressText').textContent=cur?(s.paused?'Hệ thống đang tạm dừng pha chế ('+pc+'%). Vui lòng đợi...':(cur.stepMessage?cur.stepMessage+' ('+pc+'%)':'Đang pha chế trên ESP32. Tiến trình cập nhật tự động.')):(!s.esp32Connected?'Thiết bị ESP32 chưa kết nối. Vui lòng kiểm tra nguồn và Wi-Fi.':(s.pending?'Hệ thống đang tự động chờ nhận chuyển khoản qua VietQR.':(isAdminCancelled?'⚠️ Cảnh báo: Đã hủy đơn do quản trị viên.':(own&&own.status==='Hoàn thành'?'Đồ uống đã hoàn thành!':'Hệ thống sẵn sàng nhận đơn.'))));\n if(isAdminCancelled && lastCancelledWarnId!==own.id){lastCancelledWarnId=own.id;say('⚠️ Cảnh báo: Đã hủy đơn #'+own.id+' do quản trị viên.',true);toast('⚠️ Cảnh báo: Đã hủy đơn do quản trị viên!','warn');}\n }catch(e){$('device').textContent='Mất kết nối Node-RED';$('device').style.color='#bf3838';$('orderBtn').disabled=true;}}\n$('orderBtn').onclick=async()=>{busy=true;$('orderBtn').disabled=true;try{const d=await request('/api/order',{recipeId:picked});showPayment(d.order,d.bankInfo);say('Đã tạo đơn #'+d.order.id+'. Vui lòng quét mã VietQR trong 300 giây.');}catch(e){say(e.message,true)}finally{busy=false;await update()}};\n$('cancelPay').onclick=async()=>{if(!payment)return;busy=true;drawTimer();try{await request('/api/payment/cancel',{orderId:payment.id});closePayment();say('Đã hủy đơn: khách hàng không thanh toán.',true);toast('Đã hủy đơn hàng.','warn');await update()}catch(e){$('payNotice').textContent=e.message;await update()}finally{busy=false;drawTimer()}};\ndrawMenu();update();setInterval(()=>{drawTimer();update()},800);\n</script></body></html>",
+        "output": "str",
+        "x": 760,
+        "y": 100,
+        "wires": [
+            [
+                "drinkrespcust1"
+            ]
+        ]
+    },
+    {
+        "id": "drinkrespcust1",
+        "type": "http response",
+        "z": "drinkwebdemo01",
+        "name": "WEB RESPONSE",
+        "statusCode": "",
+        "headers": {},
+        "x": 1010,
+        "y": 100,
+        "wires": []
+    },
+    {
+        "id": "drinkadmintmpl1",
+        "type": "template",
+        "z": "drinkwebdemo01",
+        "name": "HTML - ADMIN V3 (2 muc)",
+        "field": "payload",
+        "fieldType": "msg",
+        "format": "handlebars",
+        "syntax": "mustache",
+        "template": "<!DOCTYPE html><html lang=\"vi\"><head><meta charset=\"UTF-8\"><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\"><title>Drink Station | Quản lý V3</title><style>\n:root{--ink:#19243a;--muted:#728095;--line:#e1e7f0;--bg:#f4f7fb;--main:#2869de}*{box-sizing:border-box}body{margin:0;background:var(--bg);font:14px system-ui,-apple-system,Segoe UI,sans-serif;color:var(--ink)}.shell{display:grid;grid-template-columns:240px minmax(0,1fr);min-height:100vh}.side{background:#1e2850;color:#fff;padding:25px 18px}.logo{font-size:19px;font-weight:800;margin-bottom:35px;line-height:1.4}.side a{display:block;color:#d1ddf5;text-decoration:none;padding:13px 14px;border-radius:10px;margin-bottom:8px;cursor:pointer}.side a:hover,.side a.active{background:#344677;color:white}.main{min-width:0;padding:30px;max-width:1500px}.top{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;margin-bottom:22px}h1{font-size:26px;margin:0}h2{font-size:18px;margin:0 0 14px}h3{font-size:15px;margin:0 0 12px}.muted{color:var(--muted)}.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:15px}.card{background:#fff;border:1px solid var(--line);border-radius:15px;padding:20px;margin-bottom:17px;box-shadow:0 6px 22px #162b4b07}.stat strong{font-size:27px;display:block;margin:8px 0}.grid{display:grid;grid-template-columns:1.1fr 1fr;gap:17px;margin-top:2px}.stock{margin-bottom:18px}.between{display:flex;align-items:center;justify-content:space-between;gap:12px}.bar{height:10px;border-radius:10px;background:#e7edf7;overflow:hidden;margin-top:8px}.fill{height:100%;background:#387cfa;transition:width .3s}.fill.low{background:#ef9145}.fill.paused{background:#f59e0b}.fill.stopped{background:#d92d20}table{width:100%;border-collapse:collapse;font-size:13px}td,th{text-align:left;padding:11px 8px;border-bottom:1px solid #ecf0f5}th{color:var(--muted)}.scroll{overflow:auto}.row{display:flex;gap:9px;flex-wrap:wrap;align-items:center}.btn{border:1px solid #d5dfed;background:white;border-radius:10px;padding:11px 14px;cursor:pointer;font-weight:700;color:#254d8a}.btn:hover:not(:disabled){filter:brightness(.96)}.btn:disabled{opacity:.43;cursor:not-allowed}.btn.warn{color:#b63434}.btn.primary{background:#2869de;color:white;border-color:#2869de}.btn.stop{background:#be293a;color:white;border-color:#be293a}.field{width:110px;padding:10px;border:1px solid #d5dfed;border-radius:9px;font:inherit}.message{min-height:20px;margin-bottom:13px;font-weight:700}.ok{color:#17774c}.bad{color:#b42318;background:#fdecec;border:1px solid #f5c2c7;padding:10px 14px;border-radius:10px}.subtitle{font-size:12px;color:var(--muted);line-height:1.6}.hint{border-left:3px solid #4478d3;background:#f3f7ff;padding:11px 13px;border-radius:5px;margin:14px 0}.status{border-radius:9px;background:#eef5ff;padding:9px 12px;font-weight:700;color:#27518f}.status.paused{background:#fef3c7;color:#b45309;border:1px solid #fde68a}.status.stopped{background:#fdecec;color:#b42318;border:1px solid #f5c2c7}.control-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:17px}.control-grid .card{margin-bottom:0}.section-title{margin:15px 0 18px}.hidden{display:none!important}.pill{border-radius:20px;background:#ecf3ff;color:#2762bd;padding:6px 10px;font-weight:700;font-size:12px}.mini{display:flex;gap:8px;align-items:center;margin:8px 0}.mini i{width:9px;height:9px;border-radius:50%;background:#e4a12c;display:inline-block}.mini i.on{background:#28a36d}.mini i.off{background:#e45757}.controls .card{height:100%}button:focus-visible,a:focus-visible{outline:3px solid #7cafff;outline-offset:2px}@media(max-width:1000px){.stats{grid-template-columns:repeat(2,1fr)}.grid,.control-grid{grid-template-columns:1fr}}@media(max-width:650px){.shell{grid-template-columns:1fr}.side{padding:12px}.side nav{display:flex;overflow:auto}.side a{white-space:nowrap;margin:0}.logo{margin-bottom:9px}.main{padding:16px}.stats{grid-template-columns:repeat(2,1fr)}}@media(max-width:380px){.stats{grid-template-columns:1fr}}\n</style></head><body><div class=\"shell\"><aside class=\"side\"><div class=\"logo\">🥤 MQTT DRINK<br>STATION</div><nav><a href=\"#overview\" data-tab=\"overview\" class=\"active\">📊 Tổng quan</a><a href=\"#control\" data-tab=\"control\">⚙️ Điều khiển</a><a href=\"/customer\">↗ Trang đặt món</a></nav></aside><main class=\"main\"><div class=\"top\"><div><h1 id=\"pageTitle\">Tổng quan hệ thống</h1><p class=\"muted\" id=\"pageDesc\">Giám sát đơn hàng, kho nguyên liệu và trạng thái hoạt động</p></div></div><p id=\"message\" class=\"message\" role=\"status\" aria-live=\"polite\"></p>\n<div id=\"overviewPage\"><div class=\"stats\"><div class=\"card stat\"><span class=\"muted\">Tổng đơn hàng</span><strong id=\"ordersCount\">0</strong><small class=\"subtitle\">Đã tạo, bao gồm đơn hủy</small></div><div class=\"card stat\"><span class=\"muted\">Hoàn thành</span><strong id=\"completedCount\">0</strong><small class=\"subtitle\">Đơn pha chế thành công</small></div><div class=\"card stat\"><span class=\"muted\">Doanh thu</span><strong id=\"revenue\">0 đ</strong><small class=\"subtitle\">Tổng tiền các đơn hoàn thành</small></div><div class=\"card stat\"><span class=\"muted\">Trạng thái</span><strong style=\"font-size:19px\" id=\"machine\">Sẵn sàng</strong><small class=\"subtitle\" id=\"pct\">Chưa có đơn đang chạy</small></div></div><div class=\"grid\"><section class=\"card\"><h2>🧴 Nguyên liệu (ước tính)</h2><div id=\"stocks\"></div><p class=\"subtitle\">Tồn kho nhập thủ công và tự trừ theo công thức khi ESP32 hoàn thành đơn hàng.</p></section><section class=\"card\"><h2>📡 Giám sát nhanh</h2><p class=\"mini\"><i class=\"off\" id=\"ovEspDot\"></i> <span>ESP32: <b id=\"ovEspText\">Chưa kết nối</b></span></p><p class=\"mini\"><i class=\"on\" id=\"ovMqttDot\"></i> <span>MQTT Broker: <b id=\"ovMqttText\">Đã kết nối vào flow</b></span></p><p class=\"mini\"><i class=\"on\"></i> <span>Node-RED API: <b>Đang phản hồi</b></span></p><div class=\"hint\">Dữ liệu trên trang được đồng bộ trực tiếp với phần cứng ESP32 qua giao thức MQTT.</div><a href=\"#control\" data-tab=\"control\" class=\"btn\" style=\"display:inline-block;text-decoration:none\">Đến trang Điều khiển →</a></section></div><section class=\"card\"><div class=\"between\"><h2>🧾 Lịch sử đơn hàng</h2><span class=\"muted\" id=\"countDetail\">0 đơn</span></div><div class=\"scroll\"><table><thead><tr><th>Mã</th><th>Đồ uống</th><th>Đơn giá</th><th>Thanh toán</th><th>Trạng thái</th><th>Thời gian</th></tr></thead><tbody id=\"history\"></tbody></table></div></section></div>\n<div id=\"controlPage\" class=\"hidden\"><div class=\"between section-title\"><div><h2>⚙️ Trung tâm điều khiển</h2><p class=\"muted\">Quản lý chế độ hoạt động và giám sát vận hành hệ thống thực tế.</p></div><span class=\"pill\" id=\"modeBadge\">TỰ ĐỘNG</span></div><div class=\"control-grid controls\">\n<section class=\"card\"><h2>📶 Trạng thái vận hành</h2><div class=\"mini\"><i class=\"on\"></i> <span>Node-RED Web: đang phản hồi</span></div><div class=\"mini\"><i class=\"off\" id=\"ctlEspDot\"></i> <span>ESP32: <b id=\"ctlEspText\">Chưa kết nối</b></span></div><div class=\"mini\"><i class=\"on\" id=\"ctlMqttDot\"></i> <span>MQTT Broker: <b id=\"ctlMqttText\">Đã kết nối vào flow</b></span></div><p class=\"status\" id=\"runningStatus\">Trạng thái: Sẵn sàng</p><p class=\"subtitle\" id=\"runningDetail\">Chưa có đơn được xử lý</p><div class=\"bar\"><div class=\"fill\" id=\"progressFill\" style=\"width:0%\"></div></div><p class=\"subtitle\">Tiến trình: <b id=\"progressText\">0%</b></p></section>\n<section class=\"card\"><h2>🔄 Chế độ vận hành</h2><p>Chuyển chế độ chỉ khi máy không pha chế, không chờ thanh toán và không đang thử bơm.</p><div class=\"row\"><button class=\"btn primary\" id=\"modeAuto\">Bật tự động</button><button class=\"btn\" id=\"modeMaintenance\">Chế độ bảo trì / thủ công</button></div><div class=\"hint\">Tự động: nhận đơn QR và gửi lệnh pha thực tế tới ESP32. Bảo trì: chặn đơn mới, cho phép kiểm tra bơm.</div><p id=\"modeText\" class=\"subtitle\">Chế độ hiện tại: Tự động</p><div class=\"mini\"><i class=\"off\" id=\"modeEspDot\"></i> <span>ESP32: <b id=\"modeEspText\">Chưa kết nối</b></span></div><div class=\"mini\"><i class=\"on\" id=\"modeMqttDot\"></i> <span>MQTT Broker: <b id=\"modeMqttText\">Đã kết nối vào flow</b></span></div></section>\n<section class=\"card\"><h2>⏯️ Điều khiển tiến trình pha</h2><p class=\"muted\">Dùng khi đang có đơn đã xác nhận thanh toán và tiến trình đang chạy.</p><div class=\"row\"><button class=\"btn\" id=\"pause\">⏸ Tạm dừng</button><button class=\"btn primary\" id=\"resume\">▶ Tiếp tục</button><button class=\"btn stop\" id=\"stop\">■ Dừng đơn</button></div><div class=\"hint\">Dừng đơn sẽ gửi lệnh dừng khẩn cấp qua MQTT để tắt toàn bộ bơm trên ESP32 ngay lập tức và báo hủy đơn.</div><p class=\"subtitle\">Phần cứng có trang bị cơ chế khóa chéo chống chạy trùng bơm.</p></section>\n<section class=\"card\"><h2>🧪 Kiểm tra 3 bơm</h2><p class=\"muted\">Thao tác kiểm tra từng bơm trong 5 giây ở chế độ bảo trì.</p><div class=\"row\"><button class=\"btn\" data-valve=\"water\">💧 Bơm nước</button><button class=\"btn\" data-valve=\"strawberry\">🍓 Bơm dâu</button><button class=\"btn\" data-valve=\"orange\">🍊 Bơm cam</button></div><p class=\"status\" id=\"valveStatus\" style=\"margin-top:16px\">Không có bơm đang thử</p><p class=\"subtitle\">Chỉ có thể thử bơm khi chế độ bảo trì được bật và không có đơn đang xử lý.</p></section>\n<section class=\"card\"><h2>🧴 Thiết lập tồn kho</h2><p class=\"muted\">Nhập lại lượng nguyên liệu còn lại (ml) khi hệ thống rảnh.</p><div class=\"row\"><label>Nước lọc<br><input class=\"field\" id=\"water\" type=\"number\" min=\"0\" max=\"10000\" step=\"1\" value=\"1000\"></label><label>Siro dâu<br><input class=\"field\" id=\"strawberry\" type=\"number\" min=\"0\" max=\"10000\" step=\"1\" value=\"1000\"></label><label>Siro cam<br><input class=\"field\" id=\"orange\" type=\"number\" min=\"0\" max=\"10000\" step=\"1\" value=\"1000\"></label></div><div class=\"row\" style=\"margin-top:15px\"><button class=\"btn primary\" id=\"saveStock\">Lưu lượng nguyên liệu</button></div><p class=\"subtitle\">Cập nhật mức tồn kho thực tế trong các bình chứa 1.000 ml.</p></section>\n<section class=\"card\"><h2>🗑️ Dữ liệu đơn hàng</h2><p>Xóa lịch sử đơn hàng, khôi phục tồn kho ban đầu về trạng thái mặc định.</p><button class=\"btn warn\" id=\"reset\">Đặt lại toàn bộ dữ liệu</button><div class=\"hint\">Thao tác này không hoàn tác được.</div></section>\n</div></div></main></div><script>\nconst $=id=>document.getElementById(id);const money=n=>new Intl.NumberFormat('vi-VN').format(n)+' đ';const number=n=>new Intl.NumberFormat('vi-VN').format(n);const labels={water:'Nước lọc',strawberry:'Siro dâu',orange:'Siro cam'};const pumpLabels={water:'Bơm nước',strawberry:'Bơm dâu',orange:'Bơm cam'};let state=null, editingStock=false, lastStoppedOrder=null;function say(s,bad=false){$('message').textContent=s;$('message').className='message '+(bad?'bad':'ok')}async function req(url,body){const r=await fetch(url,{method:body!==undefined?'POST':'GET',headers:{'Content-Type':'application/json'},body:body!==undefined?JSON.stringify(body):undefined,cache:'no-store'});const d=await r.json();if(!r.ok||!d.ok)throw Error(d.error||'Không kết nối được');return d}function showTab(name){const tab=name==='control'?'control':'overview';$('overviewPage').classList.toggle('hidden',tab!=='overview');$('controlPage').classList.toggle('hidden',tab!=='control');document.querySelectorAll('[data-tab]').forEach(a=>a.classList.toggle('active',a.dataset.tab===tab));$('pageTitle').textContent=tab==='overview'?'Tổng quan hệ thống':'Điều khiển hệ thống';$('pageDesc').textContent=tab==='overview'?'Giám sát đơn hàng, kho nguyên liệu và trạng thái hoạt động':'Quản lý chế độ, tiến trình pha và vận hành thiết bị thực tế';history.replaceState(null,'','#'+tab)}document.querySelectorAll('[data-tab]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();showTab(a.dataset.tab)}));showTab(location.hash==='#control'?'control':'overview');\nfunction setConn(dotId,textId,ok,yesText,noText){const d=$(dotId),t=$(textId);if(d)d.className=ok?'on':'off';if(t)t.textContent=ok?yesText:noText;}\nasync function update(){try{const d=await req('/api/state'),s=d.data;state=s;if(s.current||s.pending)lastStoppedOrder=null;$('ordersCount').textContent=s.orders.length;$('completedCount').textContent=s.orders.filter(x=>x.status==='Hoàn thành').length;$('revenue').textContent=money(s.revenue);\nsetConn('ovEspDot','ovEspText',s.esp32Connected,'Đã kết nối','Chưa kết nối');\nsetConn('ctlEspDot','ctlEspText',s.esp32Connected,'Đã kết nối','Chưa kết nối');\nsetConn('modeEspDot','modeEspText',s.esp32Connected,'Đã kết nối','Chưa kết nối');\nsetConn('ovMqttDot','ovMqttText',s.mqttConnected,'Đã kết nối vào flow','Chưa kết nối vào flow');\nsetConn('ctlMqttDot','ctlMqttText',s.mqttConnected,'Đã kết nối vào flow','Chưa kết nối vào flow');\nsetConn('modeMqttDot','modeMqttText',s.mqttConnected,'Đã kết nối vào flow','Chưa kết nối vào flow');\nconst machine=s.paused?'Tạm dừng pha':s.current?'Đang pha chế':s.pending?'Chờ thanh toán':s.manualValve?'Đang thử bơm':s.mode==='maintenance'?'Bảo trì':'Sẵn sàng';$('machine').textContent=machine;$('pct').textContent=s.current?('#'+s.current.id+' · '+s.current.progress+'%'+(s.paused?' (Tạm dừng)':'')):(s.pending?('Đơn #'+s.pending.id+' · còn '+Math.max(0,Math.ceil((s.pending.expiresAt-s.serverTime)/1000))+' giây'):'Chưa có đơn đang chạy');$('stocks').innerHTML=Object.entries(labels).map(([k,v])=>{const n=s.stock[k],p=Math.min(100,Math.round(n/1000*100));return `<div class=\"stock\"><div class=\"between\"><strong>${v}</strong><span>${number(n)} ml · ${p}% mốc 1.000 ml</span></div><div class=\"bar\"><div class=\"fill ${p<20?'low':''}\" style=\"width:${p}%\"></div></div></div>`}).join('');$('countDetail').textContent=s.orders.length+' đơn';$('history').innerHTML=s.orders.length?s.orders.slice().reverse().map(o=>`<tr><td>#${o.id}</td><td>${o.name}</td><td>${money(o.price)}</td><td>${o.paymentStatus||'—'}</td><td>${o.status}${o.reason?' · '+o.reason:''}</td><td>${new Date(o.createdAt).toLocaleString('vi-VN')}</td></tr>`).join(''):'<tr><td colspan=\"6\" class=\"muted\">Chưa có đơn hàng.</td></tr>';\n$('modeBadge').textContent=s.mode==='auto'?'TỰ ĐỘNG':'BẢO TRÌ';$('modeText').textContent='Chế độ hiện tại: '+(s.mode==='auto'?'Tự động':'Bảo trì / thủ công');\nconst stBox=$('runningStatus'),pFill=$('progressFill');\nif(s.current){stBox.className='status'+(s.paused?' paused':'');stBox.textContent='Trạng thái: '+machine;$('runningDetail').textContent='Đơn #'+s.current.id+' – '+s.current.name+(s.current.stepMessage?' ('+s.current.stepMessage+')':'');pFill.className='fill'+(s.paused?' paused':'');pFill.style.width=s.current.progress+'%';$('progressText').textContent=s.current.progress+'%'+(s.paused?' (Đã tạm dừng)':'');}else if(lastStoppedOrder){stBox.className='status stopped';stBox.textContent='⚠️ Cảnh báo: Đã hủy đơn #'+lastStoppedOrder.id+' do quản trị viên!';$('runningDetail').textContent='Đơn #'+lastStoppedOrder.id+' – '+lastStoppedOrder.name+' (Đã dừng bơm và hủy đơn)';pFill.className='fill stopped';pFill.style.width=(lastStoppedOrder.progress||0)+'%';$('progressText').textContent=(lastStoppedOrder.progress||0)+'% (Đã ngừng)';}else{stBox.className='status';stBox.textContent='Trạng thái: '+machine;$('runningDetail').textContent=s.pending?'Đang đợi QR cho đơn #'+s.pending.id:'Không có đơn đang pha';pFill.className='fill';pFill.style.width='0%';$('progressText').textContent='0%';}\n$('valveStatus').textContent=s.manualValve?'Đang thử '+pumpLabels[s.manualValve.valve]+' · còn '+Math.max(0,Math.ceil((s.manualValve.endsAt-s.serverTime)/1000))+' giây':'Không có bơm đang thử';const busy=!!(s.current||s.pending||s.manualValve);$('modeAuto').disabled=busy||s.mode==='auto';$('modeMaintenance').disabled=busy||s.mode==='maintenance';$('pause').disabled=!s.current||s.paused;$('resume').disabled=!s.current||!s.paused;$('stop').disabled=!s.current&&!s.manualValve;document.querySelectorAll('[data-valve]').forEach(b=>b.disabled=s.mode!=='maintenance'||busy);$('saveStock').disabled=busy;if(!editingStock&&document.activeElement?.tagName!=='INPUT'){for(const k of Object.keys(labels))$(k).value=s.stock[k];}\n}catch(e){say('Không thể tải dữ liệu: '+e.message,true)}}async function action(url,body,msg,bad=false){try{const d=await req(url,body);say(d.message||msg,bad);await update();return d}catch(e){say(e.message,true);return null}}$('modeAuto').onclick=()=>action('/api/admin/mode',{mode:'auto'},'Đã chuyển về chế độ tự động.');$('modeMaintenance').onclick=()=>action('/api/admin/mode',{mode:'maintenance'},'Đã chuyển sang chế độ bảo trì.');$('pause').onclick=()=>action('/api/admin/pause',{},'Đã tạm dừng bơm và thanh tiến trình.');$('resume').onclick=()=>action('/api/admin/resume',{},'Đã tiếp tục bơm và cập nhật tiến trình.');$('stop').onclick=async()=>{if(confirm('Dừng đơn đang pha hoặc quá trình thử bơm trên ESP32?')){const d=await action('/api/admin/stop',{},'⚠️ Cảnh báo: Đã hủy đơn do quản trị viên!',true);if(d&&d.stoppedOrder){lastStoppedOrder=d.stoppedOrder;await update();}}};document.querySelectorAll('[data-valve]').forEach(b=>b.onclick=()=>action('/api/admin/valve',{valve:b.dataset.valve},'Đã bắt đầu kiểm tra bơm trong 5 giây.'));$('saveStock').onclick=()=>{const body={water:Number($('water').value),strawberry:Number($('strawberry').value),orange:Number($('orange').value)};if(Object.values(body).some(n=>!Number.isInteger(n)||n<0||n>10000)){say('Nhập số nguyên từ 0 đến 10.000 ml.',true);return}action('/api/admin/stock',body,'Đã cập nhật lượng nguyên liệu.')};$('reset').onclick=()=>{if(confirm('Xóa tất cả đơn hàng và khôi phục tồn kho? Không thể hoàn tác.')){lastStoppedOrder=null;action('/api/admin/reset',{},'Đã đặt lại dữ liệu.')}};update();setInterval(update,1300);\n</script></body></html>",
+        "output": "str",
+        "x": 840,
+        "y": 200,
+        "wires": [
+            [
+                "drinkrespadmn1"
+            ]
+        ]
+    },
+    {
+        "id": "drinkrespadmn1",
+        "type": "http response",
+        "z": "drinkwebdemo01",
+        "name": "WEB RESPONSE",
+        "statusCode": "",
+        "headers": {},
+        "x": 1190,
+        "y": 200,
+        "wires": []
+    },
+    {
+        "id": "drinkrespjson1",
+        "type": "http response",
+        "z": "drinkwebdemo01",
+        "name": "JSON RESPONSE",
+        "statusCode": "",
+        "headers": {},
+        "x": 1070,
+        "y": 260,
+        "wires": []
+    },
+    {
+        "id": "98dbd593d6d5496d",
+        "type": "mqtt out",
+        "z": "drinkwebdemo01",
+        "name": "GUI DON HANG ESP32",
+        "topic": "drink/order",
+        "qos": "1",
+        "retain": "false",
+        "respTopic": "",
+        "contentType": "",
+        "userProps": "",
+        "correl": "",
+        "expiry": "",
+        "broker": "b08170d839ea2409",
+        "x": 1070,
+        "y": 320,
+        "wires": []
+    },
+    {
+        "id": "3d4ff9c4d2b83d0f",
+        "type": "function",
+        "z": "drinkwebdemo01",
+        "name": "XU LY DON HANG MQTT",
+        "func": "const data = msg.payload;\n\nif (!data || typeof data !== \"object\") {\n    return null;\n}\n\nmsg.topic = \"drink/order\";\n\nif (data.status === \"payment_pending\") {\n    msg.payload = JSON.stringify({\n        status: \"payment_pending\",\n        orderId: data.orderId,\n        drink: data.drink,\n        transferCode: data.transferCode,\n        price: data.price\n    });\n    return msg;\n}\n\nif (data.status === \"payment_timeout\" || data.status === \"payment_cancelled\") {\n    msg.payload = JSON.stringify({\n        status: data.status,\n        orderId: data.orderId,\n        drink: data.drink\n    });\n    return msg;\n}\n\nif (data.paymentStatus === \"paid\") {\n    msg.payload = JSON.stringify({\n        orderId: data.orderId,\n        drink: data.drink,\n        water: data.water,\n        strawberry: data.strawberry,\n        orange: data.orange,\n        waterMs: data.waterMs,\n        strawberryMs: data.strawberryMs,\n        orangeMs: data.orangeMs,\n        status: \"start\"\n    });\n    return msg;\n}\n\nif (data.status === \"test_valve\") {\n    msg.payload = JSON.stringify({\n        status: \"test_valve\",\n        valve: data.valve,\n        durationMs: data.durationMs || 5000\n    });\n    return msg;\n}\n\nif (data.status === \"pause\" || data.status === \"resume\") {\n    msg.payload = JSON.stringify({\n        status: data.status,\n        orderId: data.orderId || 0\n    });\n    return msg;\n}\n\nif (data.status === \"stop\") {\n    msg.payload = JSON.stringify({\n        status: \"stop\",\n        orderId: data.orderId || 0\n    });\n    return msg;\n}\n\nreturn null;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 790,
+        "y": 360,
+        "wires": [
+            [
+                "98dbd593d6d5496d"
+            ]
+        ]
+    },
+    {
+        "id": "bf58822db2f877db",
+        "type": "mqtt in",
+        "z": "drinkwebdemo01",
+        "name": "NHAN TIEN TRINH ESP32",
+        "topic": "drink/progress",
+        "qos": "0",
+        "datatype": "auto-detect",
+        "broker": "b08170d839ea2409",
+        "nl": false,
+        "rap": true,
+        "rh": 0,
+        "inputs": 0,
+        "x": 190,
+        "y": 500,
+        "wires": [
+            [
+                "drinkrouter01"
+            ]
+        ]
+    },
+    {
+        "id": "mqttstatus01",
+        "type": "status",
+        "z": "drinkwebdemo01",
+        "name": "TRANG THAI MQTT BROKER",
+        "scope": [
+            "98dbd593d6d5496d",
+            "bf58822db2f877db"
+        ],
+        "x": 190,
+        "y": 560,
+        "wires": [
+            [
+                "drinkrouter01"
+            ]
+        ]
+    },
+    {
+        "id": "b08170d839ea2409",
+        "type": "mqtt-broker",
+        "name": "Mosquitto Drink Station",
+        "broker": "k772f579.ala.asia-southeast1.emqxsl.com",
+        "port": "883",
+        "tls": "f7bc778872ebb245",
+        "clientid": "",
+        "autoConnect": true,
+        "usetls": true,
+        "protocolVersion": 4,
+        "keepalive": 60,
+        "cleansession": true,
+        "autoUnsubscribe": true,
+        "birthTopic": "",
+        "birthQos": "0",
+        "birthRetain": "false",
+        "birthPayload": "",
+        "birthMsg": {},
+        "closeTopic": "",
+        "closeQos": "0",
+        "closeRetain": "false",
+        "closePayload": "",
+        "closeMsg": {},
+        "willTopic": "",
+        "willQos": "0",
+        "willRetain": "false",
+        "willPayload": "",
+        "willMsg": {},
+        "userProps": "",
+        "sessionExpiry": ""
+    },
+    {
+        "id": "f7bc778872ebb245",
+        "type": "tls-config",
+        "name": "",
+        "certType": "files",
+        "cert": "",
+        "key": "",
+        "p12": "",
+        "p12name": "",
+        "ca": "",
+        "certname": "",
+        "keyname": "",
+        "caname": "",
+        "servername": "k772f579.ala.asia-southeast1.emqxsl.com",
+        "verifyservercert": false,
+        "alpnprotocol": "",
+        "certEnv": "",
+        "keyEnv": "",
+        "caEnv": ""
+    }
+]
